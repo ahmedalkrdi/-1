@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مؤسسة السداد الأفضل لتحصيل الديون</title>
+    <!-- استيراد الخطوط والمكتبات -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* التنسيقات الأساسية لمنع التداخل مع المدونة */
+        :root { 
+            --primary-color: #0d1b2a; 
+            --secondary-color: #e63946; 
+            --gold: #ffb703; 
+            --light-bg: #f4f7f6;
+        }
+        
+        #main-wrapper-sadaad { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--light-bg); 
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* نظام الصفحات */
+        .page-section { display: none; animation: fadeInSadaad 0.5s ease-in-out; }
+        .page-section.active { display: block; }
+        
+        @keyframes fadeInSadaad { 
+            from { opacity: 0; transform: translateY(10px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        /* الهيدر */
+        .custom-navbar { background-color: var(--primary-color); border-bottom: 3px solid var(--gold); padding: 10px 0; }
+        .navbar-brand-custom { font-weight: bold; color: #e0e1dd !important; text-decoration: none; font-size: 1.2rem; }
+        .nav-phone-link { 
+            color: var(--gold) !important; 
+            font-weight: bold; 
+            border: 1px solid rgba(255,183,3,0.4); 
+            padding: 5px 12px; 
+            border-radius: 8px; 
+            margin-right: 8px; 
+            text-decoration: none; 
+            font-size: 0.9rem; 
+            transition: 0.3s;
+        }
+        .nav-phone-link:hover { background: var(--gold); color: var(--primary-color) !important; }
+        
+        /* القسم الرئيسي (Hero) */
+        .hero-sadaad { 
+            background: linear-gradient(rgba(13, 27, 42, 0.85), rgba(13, 27, 42, 0.85)), 
+                        url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1350&q=80') center/cover;
+            color: white; 
+            padding: 80px 20px; 
+            text-align: center;
+        }
+        .btn-call-action { 
+            background-color: var(--secondary-color); 
+            color: white !important; 
+            border-radius: 50px; 
+            padding: 12px 25px; 
+            font-weight: bold; 
+            text-decoration: none; 
+            display: inline-block; 
+            margin: 8px; 
+            transition: 0.3s; 
+            border: none; 
+        }
+        .btn-call-action:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+        /* البطاقات */
+        .feature-card-sadaad { 
+            background: white; padding: 25px; border-radius: 15px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); height: 100%; transition: 0.3s; 
+        }
+        .service-card-sadaad { 
+            background: white; border-radius: 20px; padding: 25px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06); transition: 0.3s; 
+            height: 100%; border-bottom: 5px solid transparent; 
+        }
+        .service-card-sadaad:hover { transform: translateY(-8px); border-color: var(--secondary-color); }
+        
+        .icon-circle { 
+            width: 60px; height: 60px; background: #fff5f5; border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; 
+            font-size: 26px; margin: 0 auto 15px; color: var(--secondary-color); 
+        }
+
+        /* الخريطة */
+        .map-container { 
+            max-width: 900px; margin: 0 auto; border-radius: 20px; 
+            overflow: hidden; border: 5px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+        }
+
+        /* الفوتر والواتساب */
+        .footer-sadaad { background: var(--primary-color); color: white; padding: 40px 0; text-align: center; border-top: 5px solid var(--gold); }
+        .footer-num { color: var(--gold); font-size: 1.4rem; font-weight: bold; text-decoration: none; margin: 0 15px; }
+        
+        .whatsapp-btn { 
+            position: fixed; bottom: 30px; left: 30px; 
+            background: #25d366; color: white !important; 
+            border-radius: 50px; padding: 12px 25px; 
+            text-decoration: none; font-weight: bold; 
+            z-index: 9999; box-shadow: 0 5px 20px rgba(37,211,102,0.4);
+            display: flex; align-items: center; gap: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="main-wrapper-sadaad">
+
+    <!-- الهيدر -->
+    <nav class="custom-navbar sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand-custom" href="javascript:void(0)" onclick="showSadaadPage('home')">مؤسسة السداد الأفضل</a>
+            <div class="d-none d-md-flex">
+                <a href="tel:0500120696" class="nav-phone-link">0500120696</a>
+                <a href="tel:0500061578" class="nav-phone-link">0500061578</a>
+            </div>
+            <button class="btn btn-outline-light btn-sm d-md-none" onclick="showSadaadPage('services')">خدماتنا</button>
+        </div>
+    </nav>
+
+    <!-- الصفحة الرئيسية -->
+    <div id="home" class="page-section active">
+        <header class="hero-sadaad">
+            <div class="container">
+                <h1 class="fw-bold mb-3">نسدد ديونك ونرفع تعثراتك البنكية</h1>
+                <p class="lead mb-4">نحن جسر العبور لحياة مالية خالية من العقبات .. نتعامل مع كافة البنوك السعودية</p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="tel:0500120696" class="btn-call-action">📞 اتصل الآن: 0500120696</a>
+                    <a href="tel:0500061578" class="btn-call-action" style="background: var(--gold); color: #000 !important;">📞 اتصل الآن: 0500061578</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="py-5 container text-center">
+            <div class="row g-4">
+                <div class="col-md-3 col-6"><div class="feature-card-sadaad"><h4>⚡</h4><h6>سرعة الإنجاز</h6></div></div>
+                <div class="col-md-3 col-6"><div class="feature-card-sadaad"><h4>⚖️</h4><h6>شرعية كاملة</h6></div></div>
+                <div class="col-md-3 col-6"><div class="feature-card-sadaad"><h4>🔒</h4><h6>سرية تامة</h6></div></div>
+                <div class="col-md-3 col-6"><div class="feature-card-sadaad"><h4>🇸🇦</h4><h6>نغطي المملكة</h6></div></div>
+            </div>
+            <div class="mt-5">
+                <button onclick="showSadaadPage('services')" class="btn btn-dark btn-lg px-5 rounded-pill">استعرض خدماتنا التفصيلية</button>
+            </div>
+        </section>
+
+        <!-- الخريطة -->
+        <section class="py-5 bg-white text-center">
+            <h3 class="fw-bold mb-4">مقرنا الرئيسي</h3>
+            <div class="container">
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3623.8!2d46.721!3d24.731!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f01f0169116e7%3A0xc3e390c5f4039871!2z2YXYp9is2YUg2KfZhNiz2K_Yp9iv!5e0!3m2!1sar!2ssa!4v1715500000000" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- صفحة الخدمات -->
+    <div id="services" class="page-section">
+        <section class="py-5 text-center">
+            <div class="container">
+                <h2 class="fw-bold mb-5">خدماتنا التخصصية</h2>
+                <div class="row g-4">
+                    <!-- خدمة 1 -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="service-card-sadaad">
+                            <div class="icon-circle">💰</div>
+                            <h5 class="fw-bold">سداد القروض</h5>
+                            <p class="small text-muted">تسديد المتعثرات واستخراج قرض جديد (جسر) من جميع البنوك المحلية.</p>
+                            <a href="tel:0500120696" class="btn btn-danger w-100">اطلب الخدمة</a>
+                        </div>
+                    </div>
+                    <!-- خدمة 2 -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="service-card-sadaad">
+                            <div class="icon-circle">⚖️</div>
+                            <h5 class="fw-bold">تحصيل الديون</h5>
+                            <p class="small text-muted">تحصيل المطالبات المالية بين الأفراد والشركات بطرق نظامية وسريعة.</p>
+                            <a href="tel:0500061578" class="btn btn-danger w-100">اطلب الخدمة</a>
+                        </div>
+                    </div>
+                    <!-- خدمة 3 -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="service-card-sadaad">
+                            <div class="icon-circle">🚫</div>
+                            <h5 class="fw-bold">رفع تعثرات سمة</h5>
+                            <p class="small text-muted">تحديث السجل الائتماني ومعالجة اسمك في قوائم سمة لتمكينك من التمويل.</p>
+                            <a href="tel:0500120696" class="btn btn-danger w-100">اطلب الخدمة</a>
+                        </div>
+                    </div>
+                    <!-- خدمة 4 -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="service-card-sadaad">
+                            <div class="icon-circle">🔄</div>
+                            <h5 class="fw-bold">تحويل الرواتب</h5>
+                            <p class="small text-muted">نقل الراتب بين البنوك وتوحيد الالتزامات في قسط واحد ميسر.</p>
+                            <a href="tel:0500061578" class="btn btn-danger w-100">اطلب الخدمة</a>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="showSadaadPage('home')" class="btn btn-outline-dark mt-5 px-5 rounded-pill">العودة للرئيسية</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- الفوتر -->
+    <footer class="footer-sadaad">
+        <div class="container">
+            <h4 class="fw-bold mb-3">لا تتردد في الاستشارة، نحن هنا لخدمتك</h4>
+            <div class="mb-4">
+                <a href="tel:0500120696" class="footer-num">0500120696</a>
+                <a href="tel:0500061578" class="footer-num">0500061578</a>
+            </div>
+            <p class="small opacity-75">جميع الحقوق محفوظة © 2026 | مؤسسة السداد الأفضل</p>
+        </div>
+    </footer>
+
+    <!-- واتساب -->
+    <a href="https://wa.me/966500120696" class="whatsapp-btn" target="_blank">
+        <span>تحدث معنا واتساب</span> 💬
+    </a>
+
+</div>
+
+<script>
+    function showSadaadPage(pageId) {
+        // إخفاء كل الصفحات
+        document.querySelectorAll('.page-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        // إظهار الصفحة المطلوبة
+        const target = document.getElementById(pageId);
+        if(target) {
+            target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
